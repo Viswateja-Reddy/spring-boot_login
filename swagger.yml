@@ -1,0 +1,102 @@
+openapi: 3.1.0
+info:
+  title: OpenAPI definition
+  version: v0
+servers:
+  - url: http://localhost:8080
+    description: Generated server url
+tags:
+  - name: User Authentication
+    description: User registration and login APIs
+paths:
+  /api/users/register:
+    post:
+      tags:
+        - User Authentication
+      summary: Register a new user
+      description: Creates a new user account
+      operationId: register
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/User"
+        required: true
+      responses:
+        "201":
+          description: User registered successfully
+          content:
+            '*/*':
+              schema:
+                type: object
+        "409":
+          description: Username already exists
+          content:
+            '*/*':
+              schema:
+                type: object
+  /api/users/login:
+    post:
+      tags:
+        - User Authentication
+      summary: Login user
+      description: Authenticates a user using username and password
+      operationId: login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/User"
+        required: true
+      responses:
+        "200":
+          description: Login successful
+          content:
+            '*/*':
+              schema:
+                type: object
+        "401":
+          description: Invalid username or password
+          content:
+            '*/*':
+              schema:
+                type: object
+  /api/users/{id}:
+    get:
+      tags:
+        - User Authentication
+      summary: Get user by ID
+      description: Retrieves user details using the user's ID
+      operationId: getUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: User found
+          content:
+            '*/*':
+              schema:
+                type: object
+        "404":
+          description: User not found
+          content:
+            '*/*':
+              schema:
+                type: object
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        username:
+          type: string
+        password:
+          type: string
